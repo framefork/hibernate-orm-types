@@ -2,8 +2,8 @@
 hibernate-orm-testing = "0.1.0"
 
 [libraries]
-assertj-core = { module = "org.assertj:assertj-core", version = "3.27.4" }
-logback-classic = { module = "ch.qos.logback:logback-classic", version = "1.5.12" }
+assertj-core = { module = "org.assertj:assertj-core", version = "3.27.7" }
+logback-classic = { module = "ch.qos.logback:logback-classic", version = "1.5.38" }
 
 # Each hibernate-orm-types-NN module compiles against the first release of its line (compileOnly, so the consumer's own hibernate-core decides the
 # runtime version). Every Hibernate minor is tested at its newest patch: the first minor of a module's range by the module itself, the others by

@@ -4,7 +4,6 @@ import org.hibernate.dialect.Dialect;
 import org.hibernate.engine.spi.Mapping;
 import org.hibernate.engine.spi.SessionFactoryImplementor;
 import org.hibernate.engine.spi.SharedSessionContractImplementor;
-import org.hibernate.internal.util.collections.ArrayHelper;
 import org.hibernate.metamodel.model.domain.DomainType;
 import org.hibernate.query.BindableType;
 import org.hibernate.query.sqm.SqmExpressible;
@@ -62,6 +61,10 @@ public abstract class ImmutableType<T, JavaTypeType extends JavaType<T>> impleme
     DynamicParameterizedType,
     TypeConfigurationAware
 {
+
+    // toColumnNullness: true marks a column that holds a non-null value
+    private static final boolean[] NULL_COLUMN = {false};
+    private static final boolean[] NON_NULL_COLUMN = {true};
 
     private final JavaTypeType javaType;
     @Nullable
@@ -393,7 +396,7 @@ public abstract class ImmutableType<T, JavaTypeType extends JavaType<T>> impleme
     @Override
     public boolean[] toColumnNullness(final Object value, final Mapping mapping)
     {
-        return value == null ? ArrayHelper.FALSE : ArrayHelper.TRUE;
+        return value == null ? NULL_COLUMN : NON_NULL_COLUMN;
     }
 
     @Override

@@ -8,7 +8,7 @@ import org.hibernate.type.descriptor.java.ImmutableMutabilityPlan;
 import org.hibernate.type.descriptor.java.MutabilityPlan;
 import org.hibernate.type.descriptor.jdbc.JdbcType;
 import org.hibernate.type.descriptor.jdbc.JdbcTypeIndicators;
-import org.hibernate.usertype.DynamicParameterizedType;
+import org.hibernate.usertype.ParameterizedType;
 import org.jspecify.annotations.Nullable;
 
 import java.lang.reflect.Constructor;
@@ -19,10 +19,12 @@ import java.util.Objects;
 import java.util.Properties;
 
 /**
- * Maps any {@link StringCode} subclass to a string; the subclass is resolved from the parameters Hibernate passes for the mapped attribute.
+ * Maps any {@link StringCode} subclass to a string; the subclass is resolved from the parameters {@link org.framefork.hibernate.orm.types.ImmutableType ImmutableType} passes on.
+ * It implements the plain {@link ParameterizedType}: {@link org.framefork.hibernate.orm.types.ImmutableType ImmutableType} implements {@code DynamicParameterizedType} itself, so Hibernate fills in the
+ * parameters of the mapped attribute for it, and it forwards them to any Java type that is a {@link ParameterizedType}.
  */
-@SuppressWarnings({"removal", "unchecked"}) // DynamicParameterizedType is deprecated for removal since Hibernate ORM 7.0
-public class StringCodeJavaType implements BasicJavaType<StringCode>, DynamicParameterizedType
+@SuppressWarnings("unchecked")
+public class StringCodeJavaType implements BasicJavaType<StringCode>, ParameterizedType
 {
 
     private @Nullable Class<StringCode> codeClass;

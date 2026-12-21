@@ -46,7 +46,9 @@ import static jakarta.persistence.metamodel.Type.PersistenceType.BASIC;
  * <li>{@code deepCopy}, {@code disassemble}, {@code assemble} and {@code replace} return the value itself: the values must be immutable, and must be
  * {@link Serializable} to be stored in the second-level cache.</li>
  * <li>Equality and hash code delegate to the values' own {@code equals} and {@code hashCode}.</li>
- * <li>When the Java type implements {@link ParameterizedType}, {@link #setParameterValues(Properties)} passes the parameters on to it.</li>
+ * <li>When the Java type implements {@link ParameterizedType}, {@link #setParameterValues(Properties)} passes the parameters on to it. This class implements
+ * {@code DynamicParameterizedType}, so Hibernate fills in the parameters of the mapped attribute; the Java type only needs the plain
+ * {@link ParameterizedType}.</li>
  * </ul>
  *
  * @param <T> the Java class of the mapped values

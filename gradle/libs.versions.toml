@@ -1,5 +1,5 @@
 [versions]
-hibernate-orm-testing = "0.1.0"
+hibernate-orm-testing = "0.2.0"
 
 [libraries]
 assertj-core = { module = "org.assertj:assertj-core", version = "3.27.7" }

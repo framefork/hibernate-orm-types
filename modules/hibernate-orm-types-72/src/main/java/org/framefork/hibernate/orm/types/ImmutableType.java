@@ -3,7 +3,6 @@ package org.framefork.hibernate.orm.types;
 import org.hibernate.dialect.Dialect;
 import org.hibernate.engine.spi.SessionFactoryImplementor;
 import org.hibernate.engine.spi.SharedSessionContractImplementor;
-import org.hibernate.internal.util.collections.ArrayHelper;
 import org.hibernate.query.sqm.SqmExpressible;
 import org.hibernate.query.sqm.tree.domain.SqmDomainType;
 import org.hibernate.type.ForeignKeyDirection;
@@ -47,7 +46,9 @@ import static jakarta.persistence.metamodel.Type.PersistenceType.BASIC;
  * <li>{@code deepCopy}, {@code disassemble}, {@code assemble} and {@code replace} return the value itself: the values must be immutable, and must be
  * {@link Serializable} to be stored in the second-level cache.</li>
  * <li>Equality and hash code delegate to the values' own {@code equals} and {@code hashCode}.</li>
- * <li>When the Java type implements {@link ParameterizedType}, {@link #setParameterValues(Properties)} passes the parameters on to it.</li>
+ * <li>When the Java type implements {@link ParameterizedType}, {@link #setParameterValues(Properties)} passes the parameters on to it. This class implements
+ * {@code DynamicParameterizedType}, so Hibernate fills in the parameters of the mapped attribute; the Java type only needs the plain
+ * {@link ParameterizedType}.</li>
  * </ul>
  *
  * @param <T> the Java class of the mapped values
@@ -64,6 +65,10 @@ public abstract class ImmutableType<T, JavaTypeType extends JavaType<T>> impleme
     DynamicParameterizedType,
     TypeConfigurationAware
 {
+
+    // toColumnNullness: true marks a column that holds a non-null value
+    private static final boolean[] NULL_COLUMN = {false};
+    private static final boolean[] NON_NULL_COLUMN = {true};
 
     private final JavaTypeType javaType;
     @Nullable
@@ -422,7 +427,7 @@ public abstract class ImmutableType<T, JavaTypeType extends JavaType<T>> impleme
     @Override
     public boolean[] toColumnNullness(@Nullable final Object value, final MappingContext mappingContext)
     {
-        return value == null ? ArrayHelper.FALSE : ArrayHelper.TRUE;
+        return value == null ? NULL_COLUMN : NON_NULL_COLUMN;
     }
 
     @Override

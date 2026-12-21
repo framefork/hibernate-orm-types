@@ -65,7 +65,8 @@ public class StringCodeType extends ImmutableType<StringCode, StringCodeJavaType
 }
 ```
 
-`ImmutableType.setParameterValues` passes the parameters on to the `JavaType` when it implements `ParameterizedType`, so `StringCodeJavaType` (a `BasicJavaType<StringCode>` that also implements `DynamicParameterizedType`) resolves the concrete class there:
+`ImmutableType.setParameterValues` passes the parameters on to the `JavaType` when it implements `ParameterizedType`, so `StringCodeJavaType` (a `BasicJavaType<StringCode>` that also implements `ParameterizedType`) resolves the concrete class there.
+`ImmutableType` implements `DynamicParameterizedType` itself, which makes Hibernate fill in the parameters of the mapped attribute, so the `JavaType` needs only the plain `ParameterizedType` and none of the API that Hibernate ORM 7.0 deprecated for removal:
 
 ```java
 @Override

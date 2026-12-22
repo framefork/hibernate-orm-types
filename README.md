@@ -21,7 +21,7 @@ Pick the module matching the Hibernate ORM line your code runs on.
 | 6.1                | 6.1.7                        | [org.framefork:hibernate-orm-types-61](https://central.sonatype.com/artifact/org.framefork/hibernate-orm-types-61) |
 
 The modules do not bring `hibernate-core`: they compile against the first release of their line and use whichever `hibernate-core` version your application has.
-Every Hibernate ORM minor a module covers is tested at its newest patch, listed in the table, on PostgreSQL and MySQL.
+Every Hibernate ORM minor a module covers is tested at its newest patch, listed in the table, on PostgreSQL, MySQL and MariaDB.
 `hibernate-orm-types-80` is built and tested against Hibernate ORM `8.0.0.CR3`; Hibernate ORM 8.0 is not GA yet.
 
 Minimum supported Java is 17.
